@@ -19,9 +19,10 @@ async function getData(slug: string) {
   } catch { return null; }
 }
 
-export default async function OctPage({ params }: { params: { slug: string } }) {
-  const page = await getData(params.slug);
-  const title = PAGE_META[params.slug] ?? params.slug;
+export default async function OctPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = await getData(slug);
+  const title = PAGE_META[slug] ?? slug;
 
   return (
     <div className="min-h-screen bg-oct-gray">
